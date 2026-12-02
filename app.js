@@ -35,7 +35,7 @@ function sourceLink(title, url, cls) {
  const a = node('a', title, cls); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a;
 }
 const Model = window.AtlasModel;
-const publicPlaces = [...window.PLACES, ...(window.EXTRA_PLACES || []), ...(window.MAPS_IMPORTED || [])].map(p => ({country:'Japan',prefecture:'Osaka',...p,...(window.GUIDES?.[p.name] || {})}));
+const publicPlaces = [...window.PLACES, ...(window.EXTRA_PLACES || []), ...(window.MAPS_IMPORTED || [])].map(p => ({country:'Japan',prefecture:'Osaka',...p,...(p.mapsImported ? {} : window.GUIDES?.[p.name] || {})}));
 let places = [];
 function refreshPlaces() {
  places = [...publicPlaces, ...customPlaces].map(Model.decorate);

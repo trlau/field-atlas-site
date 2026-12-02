@@ -1,0 +1,65 @@
+name: Sync Google Maps and publish
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['*.html', '*.js', '*.css', '*.json', 'photos/**', 'scripts/**', '.github/workflows/sync-maps.yml']
+concurrency:
+  group: maps-pages
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.publish.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Import complete shared list
+        id: sync
+        run: python3 scripts/sync_maps.py --root .
+      - name: Keep changed import state
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add maps-sync.json maps-sync.js
+          git commit -m 'Import saved Maps places or refresh weekly health snapshot'
+          git push
+      - name: Choose publication
+        id: publish
+        env:
+          CHANGED: ${{ steps.sync.outputs.changed }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$CHANGED" = true ] || [ "$EVENT" != schedule ]; then
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Assemble website artifact
+        if: steps.publish.outputs.publish == 'true'
+        run: python3 scripts/package_pages.py
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        if: steps.publish.outputs.publish == 'true'
+        with:
+          path: _site
+          retention-days: 1
+  deploy:
+    if: needs.sync.outputs.publish == 'true'
+    needs: sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        id: deployment

@@ -13,7 +13,7 @@ window.AtlasModel = (() => {
  function matches(p, scope={}) { return levels.every(k => !scope[k] || p[k] === scope[k]); }
  function browseHash(scope={}) {
   const query = new URLSearchParams();
-  for (const k of [...levels,'q','status']) if (scope[k]) query.set(k,scope[k]);
+  for (const k of [...levels,'q','status','collection','sort']) if (scope[k]) query.set(k,scope[k]);
   return '#browse' + (query.size ? '?' + query.toString() : '');
  }
  function parse(hash) {
@@ -24,7 +24,7 @@ window.AtlasModel = (() => {
   const [path, query=''] = hash.split('?');
   const params = new URLSearchParams(query);
   if (path === '#place') return {kind:'place',id:params.get('id') || '',name:params.get('name') || '',from:params.get('from')?.startsWith('#browse') ? params.get('from') : '#browse'};
-  const scope={}; for (const k of [...levels,'q','status']) if (params.get(k)) scope[k]=params.get(k);
+  const scope={}; for (const k of [...levels,'q','status','collection','sort']) if (params.get(k)) scope[k]=params.get(k);
   return {kind:'browse',scope};
  }
  function placeHash(place, from='#browse') { const params=typeof place==='string'?{name:place,from}:{id:place.id || '',name:place.name,from};return '#place?' + new URLSearchParams(params).toString(); }
@@ -44,11 +44,12 @@ window.AtlasModel = (() => {
   return {level,groups:[...grouped].sort(([a],[b])=>a.localeCompare(b)).map(([label,items])=>({label,scope:{...scope,[level]:label},places:items}))};
  }
  function photos(p) {
-  const candidates=window.GALLERIES?.[p.name] || p.photos || (p.photo?.src?[p.photo]:[]);
+  const candidates=(p.mapsImported||p.personal?null:window.GALLERIES?.[p.name]) || p.photos || (p.photo?.src?[p.photo]:[]);
   return candidates.filter((x,i,a)=>x.src && a.findIndex(y=>y.src===x.src)===i).map(x=>({...x,src:window.ATLAS_ASSETS?.[x.src] || x.src}));
  }
  function transport(p) {
-  if (window.TRANSPORT?.[p.name]) return window.TRANSPORT[p.name];
+  if(p.transport)return p.transport;
+  if (!p.mapsImported&&!p.personal&&window.TRANSPORT?.[p.name]) return window.TRANSPORT[p.name];
   const a=p.access || {};
   return {routes:a.station?[{station:a.station,line:a.line || '',walk:a.walk || ''}]:[],note:a.note || ''};
  }

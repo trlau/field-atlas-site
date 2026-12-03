@@ -246,6 +246,10 @@
       {
         "id": "type_d57e0cb6a7a1",
         "name": "Saved pins"
+      },
+      {
+        "id": "type_26afd7f2757d",
+        "name": "Libraries"
       }
     ]
   },
@@ -7951,6 +7955,393 @@
       "regionId": "region_2747228d1ee2",
       "townId": "town_fb64d00ab44e",
       "categoryId": "type_8f6fb9f994b5"
+    },
+    {
+      "googleFeatureId": "0x6000db9e776e7ded:0x3b8143b5937ea7a0",
+      "googleCid": "4287782767376115616",
+      "name": "Sato",
+      "address": "3 Chome-140-1 Mozuakahatacho, Kita Ward, Sakai, Osaka 591-8037",
+      "lat": 34.558324299999995,
+      "lon": 135.48921199999998,
+      "id": "maps_4287782767376115616",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "Sakai",
+      "category": "Food",
+      "guide": "researched",
+      "mapsImported": true,
+      "importedAt": "2026-12-02T05:38:02Z",
+      "mapsUrl": "https://www.google.com/maps?cid=4287782767376115616",
+      "knownFor": "Cafe SATO beside Mozu Station: light meals and kofun-themed cakes, coffee and cookies.",
+      "sources": [
+        {
+          "title": "Cafe SATO: official menu, programme and access",
+          "url": "https://cafesato.jp/"
+        }
+      ],
+      "jp": "カフェ SATO",
+      "checkedAt": "2026-12-03",
+      "provenance": {
+        "kind": "researched snapshot",
+        "checkedAt": "2026-12-03",
+        "noticeType": "Editorial observations grounded in primary sources; not visitor-review quotations",
+        "uncertainty": "Hours, prices and closures are dated source snapshots, not live status."
+      },
+      "history": [
+        "The saved address matches Cafe SATO in the Eiko Building, not the Washoku Sato restaurant chain. No founding date has been verified."
+      ],
+      "culture": "Its keyhole-tomb and haniwa sweets connect everyday cafe food with the neighbouring burial landscape.",
+      "notice": [
+        "Look for the kofun-shaped chiffon cake and decorated cappuccino.",
+        "Cookies use keyhole-tomb and haniwa motifs.",
+        "The operator also advertises a monthly children’s cafeteria; this is a community programme, not regular evening cafe service."
+      ],
+      "access": {
+        "station": "Mozu",
+        "line": "JR Hanwa Line",
+        "walk": "1 minute from the east exit"
+      },
+      "transport": {
+        "summary": "Mozu · JR Hanwa Line · 1 minute from the east exit",
+        "routes": [
+          {
+            "station": "Mozu",
+            "line": "JR Hanwa Line",
+            "walk": "1 minute from the east exit; turn left outside.",
+            "note": ""
+          }
+        ],
+        "sources": [
+          {
+            "title": "Cafe SATO: address and access",
+            "url": "https://cafesato.jp/"
+          }
+        ]
+      },
+      "visitor": {
+        "hours": "08:00–18:00. Closed Wednesdays and the second/fourth Tuesdays.",
+        "admission": "Order food or a drink; no sightseeing admission price. Listed examples: kofun chiffon ¥650, kofun cappuccino ¥750.",
+        "closures": "Regular closure: Wednesday and second/fourth Tuesday."
+      },
+      "factSources": {
+        "identity": "https://cafesato.jp/",
+        "knownFor": "https://cafesato.jp/",
+        "history": "https://cafesato.jp/",
+        "culture": "https://cafesato.jp/",
+        "notice": "https://cafesato.jp/",
+        "visitor": "https://cafesato.jp/",
+        "transport": "https://cafesato.jp/"
+      },
+      "photos": [],
+      "countryId": "country_9f1c0f972fa5",
+      "regionId": "region_2747228d1ee2",
+      "townId": "town_9c34825d70de",
+      "categoryId": "type_504916203488"
+    },
+    {
+      "googleFeatureId": "0x6000db8282a8eb8f:0x4ffcb5923acb5232",
+      "googleCid": "5763681262783648306",
+      "name": "Kamiishizu Misanzai Kofun",
+      "address": "1 Ishizugaoka, Nishi Ward, Sakai, Osaka 593-0000",
+      "lat": 34.5539649,
+      "lon": 135.47753609999998,
+      "id": "maps_5763681262783648306",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "Sakai",
+      "category": "History",
+      "guide": "researched",
+      "mapsImported": true,
+      "importedAt": "2026-12-02T05:38:02Z",
+      "mapsUrl": "https://www.google.com/maps?cid=5763681262783648306",
+      "knownFor": "A 365-metre keyhole burial mound, officially managed as Emperor Richū’s mausoleum, with an exterior moat-side viewpoint.",
+      "sources": [
+        {
+          "title": "Sakai City Museum: mound archaeology and management",
+          "url": "https://www.city.sakai.lg.jp/kanko/rekishi/dkofun/database/richutenno.html"
+        },
+        {
+          "title": "Sakai City: neighbouring mounds and exterior walking route",
+          "url": "https://www.city.sakai.lg.jp/kanko/rekishi/dkofun/tansaku/richutenno.html"
+        },
+        {
+          "title": "Sakai City: northern moat viewpoint",
+          "url": "https://www.city.sakai.lg.jp/kanko/rekishi/sei/samazama_torikumi/h29/rityu-shitenba.html"
+        }
+      ],
+      "jp": "履中天皇陵古墳（上石津ミサンザイ古墳）",
+      "checkedAt": "2026-12-03",
+      "provenance": {
+        "kind": "researched snapshot",
+        "checkedAt": "2026-12-03",
+        "noticeType": "Editorial observations grounded in primary sources; not visitor-review quotations",
+        "uncertainty": "Hours, prices and closures are dated source snapshots, not live status."
+      },
+      "history": [
+        "The mound points south and rises in three tiers. Sakai’s archaeological database records a circular rear section about 205 metres across and an outer moat discovered in 1994. It is managed by the Imperial Household Agency as Richū’s mausoleum; the burial chamber structure and grave goods remain unknown.",
+        "Sakai City considers the mound older than nearby Daisen-ryo Kofun, using mound form, haniwa and associated finds. Around ten subsidiary mounds once surrounded it; the city walking guide identifies four survivors, including Terayama Minamiyama. Read the smaller mounds as part of the burial landscape."
+      ],
+      "culture": "Official imperial attribution and archaeological evidence answer different questions. The imperial name does not make an excavated occupant identification available.",
+      "notice": [
+        "The northern viewpoint looks across the moat towards the rounded rear mound.",
+        "The city recommends the southern worship area and eastern moat-side road for views.",
+        "From ground level, look for the moat and scale; the complete keyhole outline is hard to read."
+      ],
+      "access": {
+        "station": "Uenoshiba",
+        "line": "JR Hanwa Line",
+        "walk": "Station identified by Sakai City; walking time not verified.",
+        "note": "The north viewpoint and south worship area are different destinations; select the intended side in Maps."
+      },
+      "transport": {
+        "summary": "Uenoshiba · JR Hanwa Line · choose the north viewpoint or south worship area",
+        "routes": [
+          {
+            "station": "Uenoshiba",
+            "line": "JR Hanwa Line",
+            "walk": "Walking time not verified.",
+            "note": "Choose your destination side before navigating."
+          }
+        ],
+        "sources": [
+          {
+            "title": "Sakai City: mound walking guide",
+            "url": "https://www.city.sakai.lg.jp/kanko/rekishi/dkofun/tansaku/richutenno.html"
+          }
+        ]
+      },
+      "visitor": {
+        "hours": "Exterior viewing from surrounding routes. This guide does not verify opening hours for every viewpoint.",
+        "admission": "No interior visitor admission verified; this is an exterior-viewing visit.",
+        "closures": "Do not cross fences or enter the mound or moat. No temporary exterior-route closure was verified."
+      },
+      "factSources": {
+        "knownFor": "https://www.city.sakai.lg.jp/kanko/rekishi/dkofun/database/richutenno.html",
+        "history": [
+          "https://www.city.sakai.lg.jp/kanko/rekishi/dkofun/database/richutenno.html",
+          "https://www.city.sakai.lg.jp/kanko/rekishi/dkofun/tansaku/richutenno.html"
+        ],
+        "notice": [
+          "https://www.city.sakai.lg.jp/kanko/rekishi/sei/samazama_torikumi/h29/rityu-shitenba.html",
+          "https://www.city.sakai.lg.jp/kanko/rekishi/dkofun/tansaku/richutenno.html"
+        ],
+        "transport": "https://www.city.sakai.lg.jp/kanko/rekishi/dkofun/tansaku/richutenno.html"
+      },
+      "photos": [],
+      "countryId": "country_9f1c0f972fa5",
+      "regionId": "region_2747228d1ee2",
+      "townId": "town_9c34825d70de",
+      "categoryId": "type_4753b3b707e1"
+    },
+    {
+      "googleFeatureId": "0x6000db7b7b02cb77:0x27c75a91f61037ba",
+      "googleCid": "2866359270789625786",
+      "name": "Daisen Park Japanese Garden",
+      "address": "17-17 Daisen Nakamachi, Sakai Ward, Sakai, Osaka 590-0801",
+      "lat": 34.559743499999996,
+      "lon": 135.4805498,
+      "id": "maps_2866359270789625786",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "Sakai",
+      "category": "Parks",
+      "guide": "researched",
+      "mapsImported": true,
+      "importedAt": "2026-12-02T05:38:02Z",
+      "mapsUrl": "https://www.google.com/maps?cid=2866359270789625786",
+      "knownFor": "A modern strolling garden whose hills, streams and pond represent the Senboku Hills, Osaka Bay and Sakai’s continental connections.",
+      "sources": [
+        {
+          "title": "Garden operator: opening and purpose",
+          "url": "https://www.daisenteien.jp/en"
+        },
+        {
+          "title": "Garden operator: design and named features",
+          "url": "https://www.daisenteien.jp/en/about"
+        },
+        {
+          "title": "Garden operator: hours and admission",
+          "url": "https://www.daisenteien.jp/en/info"
+        },
+        {
+          "title": "Garden operator: access and visit duration",
+          "url": "https://www.daisenteien.jp/en/faq"
+        }
+      ],
+      "jp": "大仙公園 日本庭園",
+      "checkedAt": "2026-12-03",
+      "provenance": {
+        "kind": "researched snapshot",
+        "checkedAt": "2026-12-03",
+        "noticeType": "Editorial observations grounded in primary sources; not visitor-review quotations",
+        "uncertainty": "Hours, prices and closures are dated source snapshots, not live status."
+      },
+      "history": [
+        "Opened in March 1989 for Sakai’s municipal centenary, this is a modern designed garden rather than an ancient surviving landscape.",
+        "Designer Kinsaku Nakane used artificial hills and flowing water to connect mountain scenery with the sea. Chisen Pond represents Osaka Bay; the east bank evokes Sakai and the west bank continental China. This gives the garden a geographical narrative tied to trade."
+      ],
+      "culture": "The rest house evokes meetings of Sakai’s late-medieval merchant elite. Read the garden as a modern interpretation of the city’s history.",
+      "notice": [
+        "Trace water from the Togen-dai area through streams and falls into Chisen Pond.",
+        "Compare the two shores of Chisen Pond: the design assigns Sakai and China to opposite banks.",
+        "Look at the rest house as an interpretation of merchant assembly space."
+      ],
+      "access": {
+        "station": "Mozu",
+        "line": "JR Hanwa Line",
+        "walk": "About 10 minutes"
+      },
+      "transport": {
+        "summary": "Mozu · JR Hanwa Line · about 10 minutes on foot",
+        "routes": [
+          {
+            "station": "Mozu",
+            "line": "JR Hanwa Line",
+            "walk": "About 10 minutes on foot.",
+            "note": ""
+          },
+          {
+            "station": "Sakaihigashi",
+            "line": "Nankai Koya Line",
+            "walk": "Bus to Daisen Koen Nishi, then about 5 minutes on foot.",
+            "note": "Operator lists platform 2, bus 140 towards Amidaike; verify departures separately."
+          }
+        ],
+        "sources": [
+          {
+            "title": "Garden operator: access FAQ",
+            "url": "https://www.daisenteien.jp/en/faq"
+          }
+        ]
+      },
+      "visitor": {
+        "hours": "09:00–17:00; last admission 16:30. Closed Mondays, or the following weekday when Monday is a holiday. Year-end closure: December 28–January 3.",
+        "admission": "Adults ¥200; elementary/junior-high pupils ¥100. Special evening events may cost extra.",
+        "closures": "The garden has its own gate and closing days; Daisen Park access does not imply garden access."
+      },
+      "visitContext": "Operator suggests about 40 minutes for the garden circuit. Same-day re-entry is allowed with the ticket.",
+      "factSources": {
+        "history": [
+          "https://www.daisenteien.jp/en",
+          "https://www.daisenteien.jp/en/about"
+        ],
+        "culture": "https://www.daisenteien.jp/en/about",
+        "notice": "https://www.daisenteien.jp/en/about",
+        "visitor": [
+          "https://www.daisenteien.jp/en/info",
+          "https://www.daisenteien.jp/en"
+        ],
+        "transport": "https://www.daisenteien.jp/en/faq",
+        "visitContext": "https://www.daisenteien.jp/en/faq"
+      },
+      "photos": [],
+      "countryId": "country_9f1c0f972fa5",
+      "regionId": "region_2747228d1ee2",
+      "townId": "town_9c34825d70de",
+      "categoryId": "type_f89592e8c3bb"
+    },
+    {
+      "googleFeatureId": "0x6000db7a4d5a199f:0x64017dafe4c5a49c",
+      "googleCid": "7206179073180411036",
+      "name": "Sakai City Chūō Library",
+      "address": "18-1 Daisen Nakamachi, Sakai Ward, Sakai, Osaka 590-0801",
+      "lat": 34.5612772,
+      "lon": 135.481029,
+      "id": "maps_7206179073180411036",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "Sakai",
+      "category": "Libraries",
+      "guide": "researched",
+      "mapsImported": true,
+      "importedAt": "2026-12-02T05:38:02Z",
+      "mapsUrl": "https://www.google.com/maps?cid=7206179073180411036",
+      "knownFor": "Sakai’s central public library, with a substantial local-history collection and digital access to old maps and photographs.",
+      "sources": [
+        {
+          "title": "Sakai City: Central Library facilities, hours, access and closure calendar",
+          "url": "https://www.city.sakai.lg.jp/kosodate/library/shisetu/s_tyuou.html"
+        },
+        {
+          "title": "Sakai City: local-materials collection and digital archive",
+          "url": "https://www.city.sakai.lg.jp/kosodate/library/shisetu/buntan-lib.html"
+        },
+        {
+          "title": "Sakai City: library role and prewar holdings",
+          "url": "https://www.city.sakai.lg.jp/yoyakuanai/bunrui/bunka/toshokan/chuotoshokan_2.html"
+        }
+      ],
+      "jp": "堺市立中央図書館",
+      "checkedAt": "2026-12-03",
+      "provenance": {
+        "kind": "researched snapshot",
+        "checkedAt": "2026-12-03",
+        "noticeType": "Editorial observations grounded in primary sources; not visitor-review quotations",
+        "uncertainty": "Hours, prices and closures are dated source snapshots, not live status."
+      },
+      "history": [
+        "The library holds accumulated prewar material as well as a general reading room and a separate children’s room. Its everyday civic role makes it a useful companion to the monuments around Daisen Park.",
+        "The local-materials corner collects municipal publications and material produced by residents, chiefly about Sakai and the wider Osaka area. Its roughly 70,000 items include stored holdings; ask staff for material that is not on open shelves."
+      ],
+      "culture": "A city’s history is also preserved in administrative documents and residents’ publications. The collection provides evidence beyond monument narratives.",
+      "notice": [
+        "Use the local-materials corner’s digital archive for historical maps and photographs.",
+        "Look for material on Yosano Akiko, Sen no Rikyū and poet Anzai Fuyue.",
+        "Adult reading is upstairs; the children’s room is downstairs.",
+        "The city lists residential maps for municipalities across Osaka Prefecture."
+      ],
+      "access": {
+        "station": "Mozu",
+        "line": "JR Hanwa Line",
+        "walk": "900 metres west of the station; official walking time not supplied."
+      },
+      "transport": {
+        "summary": "Mozu · JR Hanwa Line · 900 metres west",
+        "routes": [
+          {
+            "station": "Mozu",
+            "line": "JR Hanwa Line",
+            "walk": "900 metres west; walking time not stated by the city.",
+            "note": ""
+          },
+          {
+            "station": "Sakaihigashi",
+            "line": "Nankai Koya Line",
+            "walk": "Bus towards Fukai or Amidaike; alight Daisen Koen Nishi beside the library.",
+            "note": ""
+          }
+        ],
+        "sources": [
+          {
+            "title": "Sakai City: Central Library access",
+            "url": "https://www.city.sakai.lg.jp/kosodate/library/shisetu/s_tyuou.html"
+          }
+        ]
+      },
+      "visitor": {
+        "hours": "Tue–Fri 10:00–20:00; children’s room closes 17:00. Sat/Sun/public holidays 10:00–18:00. Usually closed Monday; holiday Mondays open.",
+        "admission": "Public reading library; borrowing eligibility and card registration are separate from visiting.",
+        "closures": "The published 2026 calendar lists December 1–4 as closed, including December 3. Additional stocktaking, year-end and quarterly closure days apply; check the dated calendar before a special trip."
+      },
+      "factSources": {
+        "knownFor": "https://www.city.sakai.lg.jp/kosodate/library/shisetu/buntan-lib.html",
+        "history": [
+          "https://www.city.sakai.lg.jp/yoyakuanai/bunrui/bunka/toshokan/chuotoshokan_2.html",
+          "https://www.city.sakai.lg.jp/kosodate/library/shisetu/buntan-lib.html"
+        ],
+        "culture": "https://www.city.sakai.lg.jp/kosodate/library/shisetu/buntan-lib.html",
+        "notice": [
+          "https://www.city.sakai.lg.jp/kosodate/library/shisetu/buntan-lib.html",
+          "https://www.city.sakai.lg.jp/kosodate/library/shisetu/s_tyuou.html"
+        ],
+        "visitor": "https://www.city.sakai.lg.jp/kosodate/library/shisetu/s_tyuou.html",
+        "transport": "https://www.city.sakai.lg.jp/kosodate/library/shisetu/s_tyuou.html"
+      },
+      "photos": [],
+      "countryId": "country_9f1c0f972fa5",
+      "regionId": "region_2747228d1ee2",
+      "townId": "town_9c34825d70de",
+      "categoryId": "type_26afd7f2757d"
     }
   ]
 }

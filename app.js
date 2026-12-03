@@ -1,8 +1,8 @@
 'use strict';
 const el = id => document.getElementById(id);
 const node = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
-const journalKey = 'osaka-field-atlas-v1'; // Retain the original journal and its origin.
-const customKey = 'field-atlas-personal-places-v1';
+const journalKey = window.atlasStorageKey('osaka-field-atlas-v1'); // Retain the original journal and its origin.
+const customKey = window.atlasStorageKey('field-atlas-personal-places-v1');
 const statuses = ['', 'Want to go', 'Visited'];
 const norm = s => String(s || '').normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 const isObject = x => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -20,31 +20,28 @@ function validEntries(value) {
 }
 function validCustom(value) {
  if (!Array.isArray(value) || value.length > 500) throw Error('Invalid personal places.');
- return value.map(p => {
-  if (!isObject(p) || ['name','country','prefecture'].some(k => typeof p[k] !== 'string' || !p[k].trim() || p[k].length > 160)) throw Error('A personal place needs a name, country and region.');
-  return {name:p.name.trim(),country:p.country.trim(),prefecture:p.prefecture.trim(),town:String(p.town || '').slice(0,100),category:String(p.category || 'Personal pin').slice(0,80),personal:true};
- });
+ return value.map(window.AtlasPlaces.clean);
 }
 try { entries = validEntries(JSON.parse(localStorage.getItem(journalKey) || '{}')); customPlaces = validCustom(JSON.parse(localStorage.getItem(customKey) || '[]')); }
 catch { storageHealthy = false; warning('Your saved journal could not be read. It has been left untouched. Use Backup to export the original storage before importing a valid backup.'); }
-function saveJournal() {
+function saveJournal(place=currentPlace) {
  if (!storageHealthy) return false;
- try { localStorage.setItem(journalKey, JSON.stringify(entries)); return true; } catch { return false; }
+ try { localStorage.setItem(journalKey, JSON.stringify(entries)); document.dispatchEvent(new CustomEvent('atlas:journal',{detail:place?.id})); return true; } catch { return false; }
 }
 function sourceLink(title, url, cls) {
- const a = node('a', title, cls); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a;
+ const a = node('a', title, cls); a.href = window.AtlasPlaces.https(url) || '#'; a.target = '_blank'; a.rel = 'noopener'; return a;
 }
 const Model = window.AtlasModel;
-const publicPlaces = [...window.PLACES, ...(window.EXTRA_PLACES || []), ...(window.MAPS_IMPORTED || [])].map(p => ({country:'Japan',prefecture:'Osaka',...p,...(p.mapsImported ? {} : window.GUIDES?.[p.name] || {})}));
+const publicPlaces = [...window.PLACES, ...(window.EXTRA_PLACES || []), ...(window.MAPS_IMPORTED || [])].map(p => ({country:'Japan',prefecture:'Osaka',...p,...(p.mapsImported ? window.IMPORTED_GUIDES?.[p.id] || {} : window.GUIDES?.[p.name] || {})}));
 let places = [];
 function refreshPlaces() {
- places = [...publicPlaces, ...customPlaces].map(Model.decorate);
+ places = [...publicPlaces, ...customPlaces].map(p=>Model.decorate({...p,...window.AtlasWorkspace?.overlay(p.id)}));
  el('total-places').textContent = places.length;
  el('total-regions').textContent = new Set(places.map(p => p.country + '/' + p.region)).size;
 }
 refreshPlaces();
-const entryKey = p => p.mapsImported ? p.id : p.name;
-const getEntry = p => entries[entryKey(p)] || {};
+const entryKey = p => p.id || p.name;
+const getEntry = p => entries[entryKey(p)] || (!p.mapsImported ? entries[p.name] : null) || {};
 function options(select, values, label) { select.replaceChildren(new Option(label,'')); [...new Set(values)].filter(Boolean).sort().forEach(x => select.add(new Option(x,x))); }
 function updateFilterOptions() {
  const parent={...scope}; delete parent.town; delete parent.q; delete parent.status;
@@ -106,12 +103,12 @@ function filteredPlaces() {
  const q=norm((scope.q || '').trim()),state=scope.status || '';
  return places.filter(p => {
   const s = getEntry(p); const matchesStatus = !state || (state==='With notes' ? s.note?.trim() : state==='My field notes' ? s.note?.trim() || s.status : s.status===state);
-  const haystack = [p.name,p.jp,p.town,p.area,p.region,p.country,p.category,p.knownFor,...plainHistory(p),p.culture,...(p.notice || []),...Object.values(p.access || {}),Model.transport(p).summary,...(Model.transport(p).routes || []).flatMap(r=>[r.station,r.line,r.walk])].join(' ');
-  return Model.matches(p,scope) && (!q || norm(haystack).includes(q)) && matchesStatus;
+  const haystack = [p.name,p.jp,p.town,p.area,p.region,p.country,p.category,p.address,p.knownFor,...plainHistory(p),p.culture,...(p.notice || []),...Object.values(p.access || {}),Model.transport(p).summary,...(Model.transport(p).routes || []).flatMap(r=>[r.station,r.line,r.walk])].join(' ');
+  return (!window.AtlasWorkspace || window.AtlasWorkspace.matches(p)) && Model.matches(p,scope) && (!q || norm(haystack).includes(q)) && matchesStatus;
  });
 }
 function render() {
- const visible=filteredPlaces();
+ const visible=window.AtlasWorkspace?.sort(filteredPlaces()) || filteredPlaces();
  el('count').textContent = visible.length + ' OF ' + places.length + ' PLACES';
  el('journal-count').textContent = places.filter(p=>getEntry(p).status || getEntry(p).note?.trim()).length;
  const rows = el('rows'); rows.replaceChildren();
@@ -137,7 +134,7 @@ function render() {
 }
 function section(title,id,kicker) { const s=node('section'); s.id=id; if(kicker)s.append(node('span',kicker,'section-kicker')); s.append(node('h3',title)); return s; }
 function fact(label, text, detail) { const f=node('div',undefined,'fact'); f.append(node('small',label),node('p',text)); if(detail)f.append(node('span',detail)); return f; }
-function directions(p) { if(p.mapsImported)return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.lat+','+p.lon); return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent([p.jp || p.name,p.town,p.region,p.country].filter(Boolean).join(' ')); }
+function directions(p) { if(Number.isFinite(p.lat)&&Number.isFinite(p.lon))return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.lat+','+p.lon); return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent([p.jp || p.name,p.town,p.region,p.country].filter(Boolean).join(' ')); }
 function photoCredit(photo) {
  const caption=node('div',undefined,'photo-attribution');
  caption.append(sourceLink(photo.author,photo.page),document.createTextNode(' · '),sourceLink(photo.license,photo.licenseUrl),document.createTextNode(' · Resized for this guide.'));
@@ -178,6 +175,7 @@ el('photo-viewer').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key
 function openPlace(p, updateHash=true) {
  if(updateHash){navigate(Model.placeHash(p,Model.browseHash(scope)));return;}
  currentPlace=p; el('detail').querySelector('.close').textContent='← '+(scope.town || scope.region || scope.country || 'Back'); const article=el('article'),d=el('detail'); article.replaceChildren();
+ const hasGuide=plainHistory(p).length>0;
  const words=[...plainHistory(p),p.culture,...(p.notice || [])].join(' ').split(/\s+/).length;
  const trail=node('nav',undefined,'breadcrumbs place-breadcrumbs');trail.setAttribute('aria-label','Place location');
  breadcrumbs(trail,{country:p.country,region:p.region,...(p.town?{town:p.town}:{}),category:p.category});article.append(trail);
@@ -186,10 +184,10 @@ function openPlace(p, updateHash=true) {
  article.append(node('p',p.knownFor || (p.personal?'A place from your own collection.':'A saved place awaiting a fuller guide.'),'known-for'));
  const statusBox=node('div',undefined,'status-controls'); statusBox.setAttribute('aria-label','Visit status');
  for(const value of statuses) { const b=node('button',value || 'Unmarked'); b.type='button'; b.setAttribute('aria-pressed',String((getEntry(p).status || '')===value)); b.onclick=()=>{ entries[entryKey(p)]={...getEntry(p),status:value}; const ok=saveJournal(); statusBox.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button===b))); const msg=article.querySelector('.save-notice');if(msg)msg.textContent=ok?'Saved on this browser.':'Could not save. Export a backup before leaving this page.'; render(); };statusBox.append(b); }
- article.append(statusBox);
+ article.append(statusBox);if(window.AtlasWorkspace)article.append(window.AtlasWorkspace.controls(p));
  const gallery=placeGallery(p); if(gallery)article.insertBefore(gallery,article.querySelector('.known-for'));
  const nav=node('nav',undefined,'page-nav');nav.setAttribute('aria-label','In this guide');
- for(const [label,id] of [['Before you go','visit-info'],['History','place-history'],['Things to notice','place-notice'],['My note','place-journal']]){const a=node('a',label);a.href='#'+id;a.onclick=e=>{e.preventDefault();article.querySelector('#'+id)?.scrollIntoView({block:'start'});};nav.append(a);}article.append(nav);
+ for(const [label,id] of [['Before you go','visit-info'],...(hasGuide?[['History','place-history']]:[]),...(p.notice?.length||p.look?[['Things to notice','place-notice']]:[]),['My note','place-journal']]){const a=node('a',label);a.href='#'+id;a.onclick=e=>{e.preventDefault();article.querySelector('#'+id)?.scrollIntoView({block:'start'});};nav.append(a);}article.append(nav);
  const visit=section('Before you go','visit-info','READ HERE / NAVIGATE IN MAPS'); const facts=node('div',undefined,'quick-facts');const access=p.access || {}, visitor=p.visitor || {};
  const transport=Model.transport(p);
  const transportSection=section('Getting there','place-transport','RAIL / METRO & THE LAST LEG');
@@ -210,9 +208,9 @@ function openPlace(p, updateHash=true) {
 
  visit.append(node('p',p.checkedAt?'Sources reviewed '+p.checkedAt+'. This is a researched snapshot, not a live opening-hours feed.':'Research incomplete. Unverified details are left explicit rather than filled in from guesswork.','snapshot'));article.append(visit);
  const history=section('History & setting','place-history','WHAT HAPPENED HERE');
- for(const paragraph of plainHistory(p))history.append(node('p',paragraph));if(!plainHistory(p).length)history.append(node('p',p.personal?'You added this place. Its history has not been researched yet.':'This saved pin is kept in the collection, but its detailed history is still being researched.'));article.append(history);
+ for(const paragraph of plainHistory(p))history.append(node('p',paragraph));if(hasGuide){if(p.overviewAttribution)history.append(node('p',p.overviewAttribution,'snapshot'));article.append(history);}
  if(p.culture){const context=section('People & everyday life','place-culture','THE HUMAN CONTEXT');context.append(node('p',p.culture));article.append(context);}
- const notice=section('Things worth noticing','place-notice','LOOK A LITTLE CLOSER');const ul=node('ul');const items=p.notice?.length?p.notice:[p.look].filter(Boolean); items.forEach(item=>ul.append(node('li',item)));if(items.length)notice.append(ul);else notice.append(node('p','No researched observation notes yet. Add what you notice to your personal journal.'));notice.append(node('p','These are editorial prompts grounded in the place guide, not a summary of visitor reviews.','notice'));article.append(notice);
+ const notice=section('Things worth noticing','place-notice','LOOK A LITTLE CLOSER');const ul=node('ul');const items=p.notice?.length?p.notice:[p.look].filter(Boolean); items.forEach(item=>ul.append(node('li',item)));if(items.length)notice.append(ul);else notice.append(node('p','No researched observation notes yet. Add what you notice to your personal journal.'));notice.append(node('p','These are editorial prompts grounded in the place guide, not a summary of visitor reviews.','notice'));if(items.length)article.append(notice);
  const inset=window.landmarkInset?.(p);if(inset)article.append(inset);
  const journal=section('Your field note','place-journal');journal.classList.add('journal-section');journal.append(node('p','Keep what you noticed, a question to look up, or a reason to return. No visit date required.'));
  const label=node('label','Personal note'),note=node('textarea');note.rows=4;note.value=getEntry(p).note || '';note.maxLength=100000;label.append(note);journal.append(label);
@@ -268,27 +266,24 @@ el('import').onchange=async()=>{const file=el('import').files[0];if(!file)return
  if(!storageHealthy && !recoveryExported)throw Error('Existing storage is unreadable. Export its recovery copy before importing a valid backup.');
  if(file.size>2*1024*1024)throw Error('This file is too large. Choose a Field Atlas backup under 2 MB.');
  const parsed=JSON.parse(await file.text());if(parsed.format!=='field-atlas'||parsed.version!==2)throw Error('Choose a Field Atlas journal backup.');
- const incoming=validEntries(parsed.entries),incomingPlaces=validCustom(parsed.personalPlaces || []),nextEntries=Object.assign(Object.create(null),entries,incoming),nextPlaces=[...customPlaces];
+ const workspace=parsed.workspace?window.AtlasWorkspace?.previewImport(parsed.workspace):null;
+ const incoming=Object.create(null);for(const [key,entry]of Object.entries(validEntries(parsed.entries))){const match=places.find(p=>p.id===key)||places.find(p=>!p.mapsImported&&!p.personal&&p.name===key)||places.find(p=>p.personal&&p.name===key);incoming[match?.id||key]=entry;}const incomingPlaces=validCustom(parsed.personalPlaces || []),nextEntries=Object.assign(Object.create(null),entries,incoming),nextPlaces=[...customPlaces];
  for(const p of incomingPlaces)if(!publicPlaces.some(q=>q.name===p.name)&&!nextPlaces.some(q=>q.name===p.name))nextPlaces.push(p);
- const oldJournal=localStorage.getItem(journalKey),oldPlaces=localStorage.getItem(customKey);
- try{localStorage.setItem(journalKey,JSON.stringify(nextEntries));localStorage.setItem(customKey,JSON.stringify(nextPlaces));}catch(e){try{if(oldJournal===null)localStorage.removeItem(journalKey);else localStorage.setItem(journalKey,oldJournal);if(oldPlaces===null)localStorage.removeItem(customKey);else localStorage.setItem(customKey,oldPlaces);}catch{}throw e;}
- entries=nextEntries;customPlaces=nextPlaces;storageHealthy=true;el('storage-warning').hidden=true;refreshPlaces();applyRoute();el('backup-message').textContent='Imported '+Object.keys(incoming).length+' journal entries. Your other notes have been kept.';
+ const oldJournal=localStorage.getItem(journalKey),oldPlaces=localStorage.getItem(customKey),oldWorkspace=localStorage.getItem(window.atlasStorageKey('field-atlas-workspace-v1'));
+ try{localStorage.setItem(journalKey,JSON.stringify(nextEntries));localStorage.setItem(customKey,JSON.stringify(nextPlaces));if(workspace)localStorage.setItem(window.atlasStorageKey('field-atlas-workspace-v1'),JSON.stringify(workspace));}catch(e){try{if(oldJournal===null)localStorage.removeItem(journalKey);else localStorage.setItem(journalKey,oldJournal);if(oldPlaces===null)localStorage.removeItem(customKey);else localStorage.setItem(customKey,oldPlaces);if(oldWorkspace===null)localStorage.removeItem(window.atlasStorageKey('field-atlas-workspace-v1'));else localStorage.setItem(window.atlasStorageKey('field-atlas-workspace-v1'),oldWorkspace);}catch{}throw e;}
+ entries=nextEntries;customPlaces=nextPlaces;if(workspace)window.AtlasWorkspace.acceptImport(workspace);storageHealthy=true;el('storage-warning').hidden=true;refreshPlaces();applyRoute();el('backup-message').textContent='Imported '+Object.keys(incoming).length+' journal entries. Your other notes have been kept.';
  }catch(e){el('backup-message').textContent='Import failed: '+e.message;}finally{el('import').value='';}};
 el('add-place').onclick=()=>el('new-place').showModal();el('new-place').querySelector('.close').onclick=()=>el('new-place').close();
-el('place-form').onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));try{if(!storageHealthy)throw Error('Your saved storage needs recovery first.');const p=validCustom([data])[0];if(places.some(q=>norm(q.name)===norm(p.name)))throw Error('This name is already in your atlas. Open its existing guide to add a note.');const next=[...customPlaces,p];localStorage.setItem(customKey,JSON.stringify(next));customPlaces=next;entries[entryKey(p)]={status:'Want to go',note:data.note || ''};if(!saveJournal())warning('The place was saved, but its journal could not be written. Export a backup before leaving.');refreshPlaces();el('new-place').close();e.target.reset();navigate(Model.browseHash({country:p.country,region:p.prefecture}));openPlace(places.find(q=>q.name===p.name));}catch(error){el('add-message').textContent=error.message;}};
+el('place-form').onsubmit=e=>{e.preventDefault();window.AtlasWorkspace.savePlaceForm(e.target);};
 applyRoute();
 
-// Import health is read from the public workflow; offline editions use the dated snapshot.
-function syncStatus() {
+// A dated import-health artifact is published independently of the Google feed.
+async function syncStatus() {
  const target=el('maps-sync-status'),info=window.MAPS_SYNC;if(!target||!info)return;
- const date=info.lastChangedAt?new Date(info.lastChangedAt).toLocaleDateString():'not yet';
- const fallback='Google Maps imports · Latest additions: '+date+'.';target.textContent=fallback;
- if(!/^https?:$/.test(location.protocol)||['localhost','127.0.0.1'].includes(location.hostname))return;
- fetch('https://api.github.com/repos/trlau/field-atlas-site/actions/workflows/sync-maps.yml/runs?per_page=5',{headers:{Accept:'application/vnd.github+json'}})
- .then(r=>{if(!r.ok)throw Error('Status unavailable');return r.json();}).then(data=>{
-  const run=data.workflow_runs?.find(r=>r.status==='completed');if(!run)return;
-  const age=Date.now()-new Date(run.updated_at).getTime();
-  target.textContent=run.conclusion==='success'&&age<3*3600000?fallback+' Last check succeeded.':fallback+' Import check delayed; saved places are preserved.';
- }).catch(()=>{target.textContent=fallback+' Live check status unavailable.';});
+ const fallback='Google Maps collection · '+(info.sourceCount || 'Saved')+' source places. ';target.textContent=fallback+'Last snapshot: '+(info.lastVerifiedAt?new Date(info.lastVerifiedAt).toLocaleString():'unknown')+'.';
+ if(!/^https?:$/.test(location.protocol))return;
+ try{const r=await fetch('maps-health.json',{cache:'no-store'});if(!r.ok)throw Error();const h=await r.json(),time=h.lastSuccessAt?new Date(h.lastSuccessAt):null,delayed=!time||Date.now()-time.getTime()>3*3600000;
+ target.textContent=fallback+(h.status==='success'&&!delayed?'Last import succeeded: ':'Import delayed or failed. Last success: ')+(time?time.toLocaleString():'not recorded')+'. Saved places are preserved.';
+ }catch{target.textContent+=' Live import health unavailable.';}
 }
 syncStatus();

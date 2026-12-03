@@ -1,7 +1,7 @@
 name: Sync Google Maps and publish
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -18,39 +18,30 @@ jobs:
     permissions:
       contents: write
     outputs:
-      publish: ${{ steps.publish.outputs.publish }}
+      import_ok: ${{ steps.sync.outputs.import_ok }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Import complete shared list
         id: sync
+        continue-on-error: true
         run: python3 scripts/sync_maps.py --root .
-      - name: Keep changed import state
-        if: steps.sync.outputs.changed == 'true'
+      - name: Keep import data and precise health snapshot
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add maps-sync.json maps-sync.js
-          git commit -m 'Import saved Maps places or refresh weekly health snapshot'
-          git push
-      - name: Choose publication
-        id: publish
-        env:
-          CHANGED: ${{ steps.sync.outputs.changed }}
-          EVENT: ${{ github.event_name }}
-        run: |
-          if [ "$CHANGED" = true ] || [ "$EVENT" != schedule ]; then
-            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          if [ -f maps-health.json ]; then git add maps-health.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record Maps import result and preserve saved places'
+            git push
           fi
-      - name: Assemble website artifact
-        if: steps.publish.outputs.publish == 'true'
+      - name: Assemble website independently of Google availability
         run: python3 scripts/package_pages.py
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
-        if: steps.publish.outputs.publish == 'true'
         with:
           path: _site
           retention-days: 1
   deploy:
-    if: needs.sync.outputs.publish == 'true'
     needs: sync
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -63,3 +54,13 @@ jobs:
     steps:
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
         id: deployment
+  report-import:
+    name: Report import health separately from deployment
+    if: always() && needs.sync.result == 'success' && needs.sync.outputs.import_ok != 'true'
+    needs: [sync, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: |
+          echo 'The website publication was attempted independently. Google Maps import failed; previous places were retained. Check maps-health.json and the import step.'
+          exit 1

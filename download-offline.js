@@ -1,6 +1,6 @@
 'use strict';
 const prepare=document.getElementById('prepare'),progress=document.getElementById('progress'),download=document.getElementById('download');
-const scripts=['data.js','guides.js','map.js','insets.js','model.js','app.js'];
+const scripts=['place-tools.js','cloud-config.js','cloud.js','data.js','guides.js','map.js','insets.js','model.js','maps-sync.js','app.js','workspace.js','account-ui.js'];
 function base64(bytes){let binary='';for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(binary);}
 prepare.onclick=async()=>{
  prepare.disabled=true;download.hidden=true;progress.textContent='Loading guide files…';

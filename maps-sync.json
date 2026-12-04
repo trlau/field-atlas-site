@@ -198,9 +198,33 @@
           "url": "https://www.google.com/maps?cid=7206179073180411036"
         }
       ]
+    },
+    {
+      "googleFeatureId": "0x6000dd4360dce091:0x1113de73525fff61",
+      "googleCid": "1230571710086905697",
+      "name": "Umanariya",
+      "address": "1 Chome-3-2 Senbonnaka, Nishinari Ward, Osaka, 557-0054",
+      "lat": 34.6335561,
+      "lon": 135.4934212,
+      "id": "maps_1230571710086905697",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "Nishinari Ward",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-04T05:19:50Z",
+      "mapsUrl": "https://www.google.com/maps?cid=1230571710086905697",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=1230571710086905697"
+        }
+      ]
     }
   ],
-  "lastVerifiedAt": "2026-12-02T05:38:02Z",
-  "sourceCount": 102,
-  "lastChangedAt": "2026-12-02T05:38:02Z"
+  "lastVerifiedAt": "2026-12-04T05:19:50Z",
+  "sourceCount": 103,
+  "lastChangedAt": "2026-12-04T05:19:50Z"
 }

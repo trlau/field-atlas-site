@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "status": "error",
-  "lastAttemptAt": "2026-12-08T15:38:18Z",
-  "lastSuccessAt": "2026-12-08T03:37:06Z",
+  "status": "success",
+  "lastAttemptAt": "2026-12-09T01:54:53Z",
+  "lastSuccessAt": "2026-12-09T01:54:53Z",
   "sourceCount": 103,
   "addedCount": 0,
-  "error": "The list response could not be validated. Previous places are preserved."
+  "error": null
 }

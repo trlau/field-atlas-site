@@ -222,9 +222,33 @@
           "url": "https://www.google.com/maps?cid=1230571710086905697"
         }
       ]
+    },
+    {
+      "googleFeatureId": "0x6000e6487704587d:0x61c8568325294865",
+      "googleCid": "7045976738285308005",
+      "name": "3-chōme-19-4 Kujō",
+      "address": "3-chōme-19-4 Kujō, Nishi Ward, Osaka, 550-0027",
+      "lat": 34.6786811,
+      "lon": 135.4702871,
+      "id": "maps_7045976738285308005",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "Nishi Ward",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-10T05:47:30Z",
+      "mapsUrl": "https://www.google.com/maps?cid=7045976738285308005",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=7045976738285308005"
+        }
+      ]
     }
   ],
-  "lastVerifiedAt": "2026-12-04T05:19:50Z",
-  "sourceCount": 103,
-  "lastChangedAt": "2026-12-04T05:19:50Z"
+  "lastVerifiedAt": "2026-12-10T05:47:30Z",
+  "sourceCount": 104,
+  "lastChangedAt": "2026-12-10T05:47:30Z"
 }

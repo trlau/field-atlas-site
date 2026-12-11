@@ -246,9 +246,33 @@
           "url": "https://www.google.com/maps?cid=7045976738285308005"
         }
       ]
+    },
+    {
+      "googleFeatureId": "0x6000e648928e61e3:0x234ef072233efeee",
+      "googleCid": "2544235212519177966",
+      "name": "エーワン",
+      "address": "〒550-0022 Osaka, Nishi Ward, Honden, 4 Chome−9−14 スタジオフレーム ２階",
+      "lat": 34.6784557,
+      "lon": 135.4716354,
+      "id": "maps_2544235212519177966",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-11T12:06:48Z",
+      "mapsUrl": "https://www.google.com/maps?cid=2544235212519177966",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=2544235212519177966"
+        }
+      ]
     }
   ],
-  "lastVerifiedAt": "2026-12-10T05:47:30Z",
-  "sourceCount": 104,
-  "lastChangedAt": "2026-12-10T05:47:30Z"
+  "lastVerifiedAt": "2026-12-11T12:06:48Z",
+  "sourceCount": 105,
+  "lastChangedAt": "2026-12-11T12:06:48Z"
 }

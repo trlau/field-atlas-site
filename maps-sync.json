@@ -270,9 +270,33 @@
           "url": "https://www.google.com/maps?cid=2544235212519177966"
         }
       ]
+    },
+    {
+      "googleFeatureId": "0x6000e7314ac70b17:0x1299104bb0550d3c",
+      "googleCid": "1340120281386388796",
+      "name": "千年UDON",
+      "address": "〒550-0027 Osaka, Nishi Ward, Kujo, 1 Chome−9−6 メゾンラフィネ 1F",
+      "lat": 34.675270399999995,
+      "lon": 135.4772729,
+      "id": "maps_1340120281386388796",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-14T01:59:13Z",
+      "mapsUrl": "https://www.google.com/maps?cid=1340120281386388796",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=1340120281386388796"
+        }
+      ]
     }
   ],
-  "lastVerifiedAt": "2026-12-11T12:06:48Z",
-  "sourceCount": 105,
-  "lastChangedAt": "2026-12-11T12:06:48Z"
+  "lastVerifiedAt": "2026-12-14T01:59:13Z",
+  "sourceCount": 106,
+  "lastChangedAt": "2026-12-14T01:59:13Z"
 }

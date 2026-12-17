@@ -294,9 +294,33 @@
           "url": "https://www.google.com/maps?cid=1340120281386388796"
         }
       ]
+    },
+    {
+      "googleFeatureId": "0x600106182e6ac91f:0x97e31777bd4a2c7e",
+      "googleCid": "10944617322484739198",
+      "name": "Umekōji-Kyōtonishi Station",
+      "address": "Kankijicho, Shimogyo Ward, Kyoto, 600-8835, Japan",
+      "lat": 34.9888864,
+      "lon": 135.7430949,
+      "id": "maps_10944617322484739198",
+      "country": "Japan",
+      "prefecture": "Kyoto",
+      "town": "Shimogyo Ward",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-17T00:16:43Z",
+      "mapsUrl": "https://www.google.com/maps?cid=10944617322484739198",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=10944617322484739198"
+        }
+      ]
     }
   ],
-  "lastVerifiedAt": "2026-12-14T01:59:13Z",
-  "sourceCount": 106,
-  "lastChangedAt": "2026-12-14T01:59:13Z"
+  "lastVerifiedAt": "2026-12-17T00:16:43Z",
+  "sourceCount": 107,
+  "lastChangedAt": "2026-12-17T00:16:43Z"
 }

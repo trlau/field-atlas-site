@@ -342,9 +342,33 @@
           "url": "https://www.google.com/maps?cid=10388608510195491532"
         }
       ]
+    },
+    {
+      "googleFeatureId": "0x6000e79b22ad9013:0x7a7d338d4b5a863f",
+      "googleCid": "8826267526663669311",
+      "name": "Teppanyaki Okonomiyaki Konayoshi",
+      "address": "Japan, 〒550-0001 Osaka, Nishi Ward, Tosabori, 3 Chome−3−10 1F",
+      "lat": 34.6862121,
+      "lon": 135.4859997,
+      "id": "maps_8826267526663669311",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-17T18:30:39Z",
+      "mapsUrl": "https://www.google.com/maps?cid=8826267526663669311",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=8826267526663669311"
+        }
+      ]
     }
   ],
-  "lastVerifiedAt": "2026-12-17T13:21:49Z",
-  "sourceCount": 108,
-  "lastChangedAt": "2026-12-17T13:21:49Z"
+  "lastVerifiedAt": "2026-12-17T18:30:39Z",
+  "sourceCount": 109,
+  "lastChangedAt": "2026-12-17T18:30:39Z"
 }

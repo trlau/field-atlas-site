@@ -318,9 +318,33 @@
           "url": "https://www.google.com/maps?cid=10944617322484739198"
         }
       ]
+    },
+    {
+      "googleFeatureId": "0x6000e96e2899d629:0x902bc06618cd62cc",
+      "googleCid": "10388608510195491532",
+      "name": "Tempozan Wharf",
+      "address": "1 Chome-1 Kaigandori, Minato Ward, Osaka, 552-0022, Japan",
+      "lat": 34.656551,
+      "lon": 135.43016699999998,
+      "id": "maps_10388608510195491532",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "Minato Ward",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-17T13:21:49Z",
+      "mapsUrl": "https://www.google.com/maps?cid=10388608510195491532",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=10388608510195491532"
+        }
+      ]
     }
   ],
-  "lastVerifiedAt": "2026-12-17T00:16:43Z",
-  "sourceCount": 107,
-  "lastChangedAt": "2026-12-17T00:16:43Z"
+  "lastVerifiedAt": "2026-12-17T13:21:49Z",
+  "sourceCount": 108,
+  "lastChangedAt": "2026-12-17T13:21:49Z"
 }

@@ -366,9 +366,81 @@
           "url": "https://www.google.com/maps?cid=8826267526663669311"
         }
       ]
+    },
+    {
+      "googleFeatureId": "0x6000e71493148b05:0xff591d67aabc5183",
+      "googleCid": "18399770083682177411",
+      "name": "Dotonbori Imai - Main Shop",
+      "address": "",
+      "lat": 34.6686331,
+      "lon": 135.5027144,
+      "id": "maps_18399770083682177411",
+      "country": "Unsorted",
+      "prefecture": "Unsorted",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-18T16:21:00Z",
+      "mapsUrl": "https://www.google.com/maps?cid=18399770083682177411",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=18399770083682177411"
+        }
+      ]
+    },
+    {
+      "googleFeatureId": "0x6000e714ba5d30a3:0x319918fbe1e1d56e",
+      "googleCid": "3573915249400730990",
+      "name": "Chuka-soba Fujii Namba",
+      "address": "",
+      "lat": 34.667549199999996,
+      "lon": 135.5023311,
+      "id": "maps_3573915249400730990",
+      "country": "Unsorted",
+      "prefecture": "Unsorted",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-18T16:21:00Z",
+      "mapsUrl": "https://www.google.com/maps?cid=3573915249400730990",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=3573915249400730990"
+        }
+      ]
+    },
+    {
+      "googleFeatureId": "0x6000e71370f515bd:0xbc2902b4000717ce",
+      "googleCid": "13558371125293422542",
+      "name": "Namba Okonomiyaki Ajinoya Honten",
+      "address": "",
+      "lat": 34.668065,
+      "lon": 135.50097599999998,
+      "id": "maps_13558371125293422542",
+      "country": "Unsorted",
+      "prefecture": "Unsorted",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-18T16:21:00Z",
+      "mapsUrl": "https://www.google.com/maps?cid=13558371125293422542",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=13558371125293422542"
+        }
+      ]
     }
   ],
-  "lastVerifiedAt": "2026-12-17T18:30:39Z",
-  "sourceCount": 109,
-  "lastChangedAt": "2026-12-17T18:30:39Z"
+  "lastVerifiedAt": "2026-12-18T16:21:00Z",
+  "sourceCount": 112,
+  "lastChangedAt": "2026-12-18T16:21:00Z"
 }

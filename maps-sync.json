@@ -438,9 +438,129 @@
           "url": "https://www.google.com/maps?cid=13558371125293422542"
         }
       ]
+    },
+    {
+      "googleFeatureId": "0x6000e714be1cc6c1:0x46c11ea857afc77a",
+      "googleCid": "5098389961534588794",
+      "name": "Katsudon Hozenji Yokocho",
+      "address": "",
+      "lat": 34.6681589,
+      "lon": 135.50267,
+      "id": "maps_5098389961534588794",
+      "country": "Unsorted",
+      "prefecture": "Unsorted",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-19T06:24:34Z",
+      "mapsUrl": "https://www.google.com/maps?cid=5098389961534588794",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=5098389961534588794"
+        }
+      ]
+    },
+    {
+      "googleFeatureId": "0x6000e7c72c3fb6cf:0xfeac9aa45bc098c7",
+      "googleCid": "18351212612332591303",
+      "name": "Kusaka Curry",
+      "address": "",
+      "lat": 34.6765787,
+      "lon": 135.5011141,
+      "id": "maps_18351212612332591303",
+      "country": "Unsorted",
+      "prefecture": "Unsorted",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-19T06:24:34Z",
+      "mapsUrl": "https://www.google.com/maps?cid=18351212612332591303",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=18351212612332591303"
+        }
+      ]
+    },
+    {
+      "googleFeatureId": "0x6000e76bd72a31b9:0x83b9d8d114f5310d",
+      "googleCid": "9491856082171408653",
+      "name": "Oretachino-curry ya",
+      "address": "",
+      "lat": 34.6632685,
+      "lon": 135.503521,
+      "id": "maps_9491856082171408653",
+      "country": "Unsorted",
+      "prefecture": "Unsorted",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-19T06:24:34Z",
+      "mapsUrl": "https://www.google.com/maps?cid=9491856082171408653",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=9491856082171408653"
+        }
+      ]
+    },
+    {
+      "googleFeatureId": "0x6000e712283ffafb:0x628dda964e9a8570",
+      "googleCid": "7101572526531839344",
+      "name": "Hokkyokusei - Shinsaibashi Main Shop",
+      "address": "",
+      "lat": 34.6696344,
+      "lon": 135.4987265,
+      "id": "maps_7101572526531839344",
+      "country": "Unsorted",
+      "prefecture": "Unsorted",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-19T06:24:34Z",
+      "mapsUrl": "https://www.google.com/maps?cid=7101572526531839344",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=7101572526531839344"
+        }
+      ]
+    },
+    {
+      "googleFeatureId": "0x6000e76b414648b1:0x511f53c47d71fd1",
+      "googleCid": "365342684045844433",
+      "name": "Jiyuken Namba Honten",
+      "address": "",
+      "lat": 34.6663311,
+      "lon": 135.5024011,
+      "id": "maps_365342684045844433",
+      "country": "Unsorted",
+      "prefecture": "Unsorted",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-19T06:24:34Z",
+      "mapsUrl": "https://www.google.com/maps?cid=365342684045844433",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=365342684045844433"
+        }
+      ]
     }
   ],
-  "lastVerifiedAt": "2026-12-18T16:21:00Z",
-  "sourceCount": 112,
-  "lastChangedAt": "2026-12-18T16:21:00Z"
+  "lastVerifiedAt": "2026-12-19T06:24:34Z",
+  "sourceCount": 117,
+  "lastChangedAt": "2026-12-19T06:24:34Z"
 }

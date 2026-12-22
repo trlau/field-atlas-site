@@ -558,9 +558,33 @@
           "url": "https://www.google.com/maps?cid=365342684045844433"
         }
       ]
+    },
+    {
+      "googleFeatureId": "0x6000e711770d1b7f:0x21898f86204ff141",
+      "googleCid": "2416620481291481409",
+      "name": "Yakiniku Dondon America-mura",
+      "address": "Japan, 〒542-0086 Osaka, Chuo Ward, Nishishinsaibashi, 2 Chome−9−5 日宝三ツ寺会館1F",
+      "lat": 34.6704924,
+      "lon": 135.4992691,
+      "id": "maps_2416620481291481409",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-22T09:05:09Z",
+      "mapsUrl": "https://www.google.com/maps?cid=2416620481291481409",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=2416620481291481409"
+        }
+      ]
     }
   ],
-  "lastVerifiedAt": "2026-12-19T06:24:34Z",
-  "sourceCount": 117,
-  "lastChangedAt": "2026-12-19T06:24:34Z"
+  "lastVerifiedAt": "2026-12-22T09:05:09Z",
+  "sourceCount": 118,
+  "lastChangedAt": "2026-12-22T09:05:09Z"
 }

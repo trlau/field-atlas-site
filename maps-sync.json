@@ -582,9 +582,81 @@
           "url": "https://www.google.com/maps?cid=2416620481291481409"
         }
       ]
+    },
+    {
+      "googleFeatureId": "0x6000e694a5086063:0x43c1eedad0018d38",
+      "googleCid": "4882446094606372152",
+      "name": "Mannen Umeda honten",
+      "address": "",
+      "lat": 34.703020099999996,
+      "lon": 135.5020759,
+      "id": "maps_4882446094606372152",
+      "country": "Unsorted",
+      "prefecture": "Unsorted",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-27T08:57:28Z",
+      "mapsUrl": "https://www.google.com/maps?cid=4882446094606372152",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=4882446094606372152"
+        }
+      ]
+    },
+    {
+      "googleFeatureId": "0x6000e7be5e7ac4a7:0xfd51b294fe0c1889",
+      "googleCid": "18253567117696440457",
+      "name": "Naniwa Menjiro ZEN",
+      "address": "",
+      "lat": 34.701260999999995,
+      "lon": 135.4975746,
+      "id": "maps_18253567117696440457",
+      "country": "Unsorted",
+      "prefecture": "Unsorted",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-27T08:57:28Z",
+      "mapsUrl": "https://www.google.com/maps?cid=18253567117696440457",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=18253567117696440457"
+        }
+      ]
+    },
+    {
+      "googleFeatureId": "0x6000e69462eee899:0x73867a8a590c1c7b",
+      "googleCid": "8324475695858982011",
+      "name": "Katsudon Yoshibe Higashiumeda",
+      "address": "",
+      "lat": 34.7047642,
+      "lon": 135.50235139999998,
+      "id": "maps_8324475695858982011",
+      "country": "Unsorted",
+      "prefecture": "Unsorted",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-27T08:57:28Z",
+      "mapsUrl": "https://www.google.com/maps?cid=8324475695858982011",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=8324475695858982011"
+        }
+      ]
     }
   ],
-  "lastVerifiedAt": "2026-12-22T09:05:09Z",
-  "sourceCount": 118,
-  "lastChangedAt": "2026-12-22T09:05:09Z"
+  "lastVerifiedAt": "2026-12-27T08:57:28Z",
+  "sourceCount": 121,
+  "lastChangedAt": "2026-12-27T08:57:28Z"
 }

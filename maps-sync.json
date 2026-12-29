@@ -654,9 +654,33 @@
           "url": "https://www.google.com/maps?cid=8324475695858982011"
         }
       ]
+    },
+    {
+      "googleFeatureId": "0x6000e61904c70153:0xa8dd483ed57f12c9",
+      "googleCid": "12167961202931995337",
+      "name": "天天菜館・大阪",
+      "address": "3 Chome-28-11 Baika, Konohana Ward, Osaka, 554-0013, Japan",
+      "lat": 34.6838611,
+      "lon": 135.4563495,
+      "id": "maps_12167961202931995337",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "Konohana Ward",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2026-12-29T11:14:41Z",
+      "mapsUrl": "https://www.google.com/maps?cid=12167961202931995337",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=12167961202931995337"
+        }
+      ]
     }
   ],
-  "lastVerifiedAt": "2026-12-27T08:57:28Z",
-  "sourceCount": 121,
-  "lastChangedAt": "2026-12-27T08:57:28Z"
+  "lastVerifiedAt": "2026-12-29T11:14:41Z",
+  "sourceCount": 122,
+  "lastChangedAt": "2026-12-29T11:14:41Z"
 }

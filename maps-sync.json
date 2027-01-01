@@ -798,9 +798,57 @@
           "url": "https://www.google.com/maps?cid=17338574855894383451"
         }
       ]
+    },
+    {
+      "googleFeatureId": "0x6000e99e0d74f653:0x86604aef2588ea63",
+      "googleCid": "9682821589833935459",
+      "name": "Seaside Promenade",
+      "address": "2 Chome-5 Nankokita, Suminoe Ward, Osaka, 559-0034, Japan",
+      "lat": 34.6413602,
+      "lon": 135.4068519,
+      "id": "maps_9682821589833935459",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "Suminoe Ward",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2027-01-01T17:33:23Z",
+      "mapsUrl": "https://www.google.com/maps?cid=9682821589833935459",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=9682821589833935459"
+        }
+      ]
+    },
+    {
+      "googleFeatureId": "0x6000e7002a4ac845:0xd400bbb4734a0ba4",
+      "googleCid": "15276416319743462308",
+      "name": "YODOYABASHI Sky Terrace",
+      "address": "Japan, 〒541-0041 Osaka, Chuo Ward, Kitahama, 3 Chome−6−22 淀屋橋ステーションワン 30F",
+      "lat": 34.692320099999996,
+      "lon": 135.5013712,
+      "id": "maps_15276416319743462308",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2027-01-01T17:33:23Z",
+      "mapsUrl": "https://www.google.com/maps?cid=15276416319743462308",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=15276416319743462308"
+        }
+      ]
     }
   ],
-  "lastVerifiedAt": "2027-01-01T08:31:00Z",
-  "sourceCount": 103,
-  "lastChangedAt": "2027-01-01T08:31:00Z"
+  "lastVerifiedAt": "2027-01-01T17:33:23Z",
+  "sourceCount": 105,
+  "lastChangedAt": "2027-01-01T17:33:23Z"
 }

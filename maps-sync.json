@@ -846,9 +846,81 @@
           "url": "https://www.google.com/maps?cid=15276416319743462308"
         }
       ]
+    },
+    {
+      "googleFeatureId": "0x6000e7006e7bc823:0xe8c58d823fc7fa2d",
+      "googleCid": "16772967977766615597",
+      "name": "ベイサイドパークOSAKAノースレジデンシス",
+      "address": "2 Chome-2-42 Namiyoke, Minato Ward, Osaka, 552-0001, Japan",
+      "lat": 34.6726204,
+      "lon": 135.4652481,
+      "id": "maps_16772967977766615597",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "Minato Ward",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2027-01-02T06:39:43Z",
+      "mapsUrl": "https://www.google.com/maps?cid=16772967977766615597",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=16772967977766615597"
+        }
+      ]
+    },
+    {
+      "googleFeatureId": "0x6000e7faf086877b:0x6561cdbaa22cea47",
+      "googleCid": "7305346272040118855",
+      "name": "Yamato Transport Co., Ltd. Nippombashihigashi Center",
+      "address": "1 Chome-4-77 Namiyoke, Minato Ward, Osaka, 552-0001, Japan",
+      "lat": 34.6730697,
+      "lon": 135.46521769999998,
+      "id": "maps_7305346272040118855",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "Minato Ward",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2027-01-02T06:39:43Z",
+      "mapsUrl": "https://www.google.com/maps?cid=7305346272040118855",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=7305346272040118855"
+        }
+      ]
+    },
+    {
+      "googleFeatureId": "0x6000e7b52be0c593:0xae4b425ae89cc934",
+      "googleCid": "12559204944069839156",
+      "name": "1 Chome Ichioka Motomachi",
+      "address": "1 Chome Ichioka Motomachi, Minato Ward, Osaka, 552-0002, Japan",
+      "lat": 34.669913099999995,
+      "lon": 135.4707704,
+      "id": "maps_12559204944069839156",
+      "country": "Japan",
+      "prefecture": "Osaka",
+      "town": "Minato Ward",
+      "category": "Saved pins",
+      "guide": "imported",
+      "mapsImported": true,
+      "importedAt": "2027-01-02T06:39:43Z",
+      "mapsUrl": "https://www.google.com/maps?cid=12559204944069839156",
+      "knownFor": "Saved from your Google Maps list. The detailed guide has not been researched yet.",
+      "sources": [
+        {
+          "title": "Saved place in Google Maps",
+          "url": "https://www.google.com/maps?cid=12559204944069839156"
+        }
+      ]
     }
   ],
-  "lastVerifiedAt": "2027-01-01T17:33:23Z",
-  "sourceCount": 105,
-  "lastChangedAt": "2027-01-01T17:33:23Z"
+  "lastVerifiedAt": "2027-01-02T06:39:43Z",
+  "sourceCount": 108,
+  "lastChangedAt": "2027-01-02T06:39:43Z"
 }
